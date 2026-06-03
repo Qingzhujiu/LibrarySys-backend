@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    import: 
+    - optional:classpath:application-local.yml
+    - optional:classpath:application-railway.yml
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:library_sys}?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+jwt:
+  secret: LibrarySysJwtSecretKey2024ForSecureTokenGenerationMustBeAtLeast256CharactersLongToMeetSecurityRequirementsAndHS512AlgorithmNeedsThisMinimumLengthForProperEncryptionAndValidationOfAllUserSessionsInTheLibraryManagementSystemApplication
+  expiration: 86400000
+
+library:
+  overdue-block-borrow: true
+  due-soon-days: 7
+  import-max-rows: 2000
